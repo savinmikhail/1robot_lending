@@ -20,20 +20,17 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <style is:global>
       :root {
-        --bg: #0a1323;
-        --bg-soft: #111d33;
-        --panel: rgba(15, 23, 42, 0.7);
-        --panel-strong: rgba(15, 23, 42, 0.92);
-        --border: rgba(148, 163, 184, 0.18);
-        --text: #eff6ff;
-        --muted: #bfd0ea;
-        --soft: #8da2c0;
-        --accent: #38bdf8;
-        --accent-strong: #0ea5e9;
-        --accent-soft: rgba(56, 189, 248, 0.18);
-        --success: #22c55e;
-        --danger: #f87171;
-        --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+        --bg: #fffdf5;
+        --bg-soft: #f6f9ff;
+        --panel: #ffffff;
+        --border: rgba(18, 39, 67, 0.1);
+        --text: #17304f;
+        --muted: #5a6f8a;
+        --soft: #7587a1;
+        --accent: #70ec94;
+        --accent-strong: #51d979;
+        --accent-warm: #fff68d;
+        --shadow: 0 22px 48px rgba(23, 48, 79, 0.12);
         --radius: 28px;
         --container: min(1180px, calc(100% - 32px));
       }
@@ -51,9 +48,9 @@ const { title, description } = Astro.props;
         color: var(--text);
         font-family: "Segoe UI", Arial, sans-serif;
         background:
-          radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 30%),
-          radial-gradient(circle at top right, rgba(34, 197, 94, 0.1), transparent 18%),
-          linear-gradient(180deg, #08101d 0%, #0a1323 45%, #0f1d35 100%);
+          radial-gradient(circle at top left, rgba(255, 246, 141, 0.72), transparent 30%),
+          radial-gradient(circle at top right, rgba(112, 236, 148, 0.26), transparent 24%),
+          linear-gradient(180deg, #fffdf5 0%, #fbfdff 45%, #f3f8ff 100%);
         min-height: 100vh;
       }
 
@@ -64,6 +61,7 @@ const { title, description } = Astro.props;
 
       button,
       input,
+      select,
       textarea {
         font: inherit;
       }
@@ -83,7 +81,6 @@ const { title, description } = Astro.props;
         border: 1px solid var(--border);
         border-radius: var(--radius);
         box-shadow: var(--shadow);
-        backdrop-filter: blur(18px);
       }
 
       .section {
@@ -93,12 +90,11 @@ const { title, description } = Astro.props;
       .section-label {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
         padding: 10px 16px;
         border-radius: 999px;
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        background: rgba(56, 189, 248, 0.12);
-        color: #d8f4ff;
+        background: rgba(255, 246, 141, 0.68);
+        border: 1px solid rgba(112, 236, 148, 0.45);
+        color: #295340;
         font-size: 13px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -107,7 +103,7 @@ const { title, description } = Astro.props;
       .section-title {
         margin: 18px 0 0;
         font-size: clamp(32px, 5vw, 56px);
-        line-height: 1.02;
+        line-height: 1.04;
       }
 
       .section-copy {
@@ -123,13 +119,12 @@ const { title, description } = Astro.props;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        border: 0;
         border-radius: 18px;
         padding: 15px 24px;
-        font-weight: 700;
+        border: 0;
         cursor: pointer;
-        transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        font-weight: 700;
+        transition: transform 0.18s ease;
       }
 
       .button:hover,
@@ -139,13 +134,13 @@ const { title, description } = Astro.props;
 
       .button {
         background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-        color: #04111c;
+        color: #17331d;
       }
 
       .button-secondary {
-        background: rgba(15, 23, 42, 0.36);
+        background: #ffffff;
+        border: 1px solid rgba(23, 48, 79, 0.14);
         color: var(--text);
-        border: 1px solid rgba(148, 163, 184, 0.28);
       }
 
       .visually-hidden {

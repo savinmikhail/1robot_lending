@@ -2,18 +2,22 @@ export const site = {
   title: "+1 Робот",
   description:
     "Центр робототехники для детей в Барнауле. Обучаем программированию и созданию роботов через практические проекты и участие в соревнованиях.",
+  logo: "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/bc9a6596-26f0-450c-884f-23cec37aaaf8/bc9a6596-26f0-450c-884f-23cec37aaaf8-16129618.png",
+  heroImage:
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/bc1ccc0c-e837-4fe4-a723-d6ca9428d098/bc1ccc0c-e837-4fe4-a723-d6ca9428d098-16129619.png",
+  ogImage:
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/501958d7-9dc8-4a16-a8ea-6dceec759d91/501958d7-9dc8-4a16-a8ea-6dceec759d91-16130580.png",
   phone: "+7 995 697-07-59",
   phoneHref: "tel:+79956970759",
   email: "Robot.1.Robot@yandex.ru",
   address: "Барнаул, Комсомольский проспект, 120, 303 кабинет",
   worktime: ["Пн-Пт: по записи", "Сб-Вс: по записи"],
   heroBadge: "Робототехника для детей в Барнауле",
-  heroTitle:
-    "Обучаем программированию и созданию роботов через практику и соревнования.",
+  heroTitle: "Обучаем программированию и созданию роботов через практику и соревнования.",
   heroText:
     "Курсы для детей от 8 до 17 лет: от первых шагов в LEGO EV3 до Arduino, электроники, инженерного мышления и соревновательной подготовки.",
   stats: [
-    { value: "5 направлений", label: "курсы для разных возрастов" },
+    { value: "5 курсов", label: "для разных возрастов" },
     { value: "4-6 человек", label: "небольшие группы" },
     { value: "Практика", label: "проекты и соревнования" },
   ],
@@ -22,11 +26,26 @@ export const site = {
     text:
       "Практический формат обучения с акцентом на инженерное мышление, самостоятельность и доведение задач до результата. На занятиях дети не просто повторяют шаги, а понимают, как работает система и почему решение устроено именно так.",
   },
+  gallery: [
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/5a076264-4660-420a-9cde-5294ad0e0931/5a076264-4660-420a-9cde-5294ad0e0931-16088468.png",
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/05c7b44c-7fc7-4f29-ac78-66cbb5851ccb/05c7b44c-7fc7-4f29-ac78-66cbb5851ccb-16088548.png",
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/904a39f6-5b82-486e-bbb8-eedc91853077/904a39f6-5b82-486e-bbb8-eedc91853077-16129573.png",
+  ],
+  formImage:
+    "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/0679c1f8-8cbe-4488-a854-837d813c9c13/0679c1f8-8cbe-4488-a854-837d813c9c13-16129617.png",
+  contactIcons: {
+    address:
+      "https://3ec19d26-ac1a-4d5d-9cb6-be09a594ab33.selstorage.ru/ekxeyzp/uimdlra/a4c0f4e0-ba44-4ead-9a1a-7bc0aba73321/a4c0f4e0-ba44-4ead-9a1a-7bc0aba73321-623443.png",
+    time: "https://3ec19d26-ac1a-4d5d-9cb6-be09a594ab33.selstorage.ru/ekxeyzp/uimdlra/42770f5b-fa8a-4293-ae9d-ca4b54db89cc/42770f5b-fa8a-4293-ae9d-ca4b54db89cc-623459.png",
+    contact:
+      "https://3ec19d26-ac1a-4d5d-9cb6-be09a594ab33.selstorage.ru/ekxeyzp/uimdlra/a3cabb07-e42b-4ab1-970e-a0860d1a550c/a3cabb07-e42b-4ab1-970e-a0860d1a550c-623219.png",
+  },
 };
 
 export const courses = [
   {
-    emoji: "EV3",
+    image:
+      "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/67e5cffd-6df2-4463-a7fd-ab154627ab9c/67e5cffd-6df2-4463-a7fd-ab154627ab9c-16116991.png",
     title: "Робототехника на EV3 8-9 лет",
     description:
       "Практический курс, где ребенок учится создавать и программировать собственных роботов на LEGO Mindstorms EV3.",
@@ -38,7 +57,8 @@ export const courses = [
     ],
   },
   {
-    emoji: "EV3+",
+    image:
+      "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/44421f1f-adb1-4789-87a6-7a6adae499aa/44421f1f-adb1-4789-87a6-7a6adae499aa-16116992.png",
     title: "Робототехника на EV3 10-11 лет",
     description:
       "Курс с упором на более сложную логику, проектирование решений под задачу и подготовку к техническим кейсам.",
@@ -50,7 +70,8 @@ export const courses = [
     ],
   },
   {
-    emoji: "UNO",
+    image:
+      "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/e73b0dc2-5971-4d5f-ae7c-8874cdd600c2/e73b0dc2-5971-4d5f-ae7c-8874cdd600c2-16117000.png",
     title: "Робототехника на Arduino 12-14 лет",
     description:
       "Переход от конструктора к реальной электронике: схемы, компоненты, датчики и код на C/C++ для Arduino.",
@@ -62,7 +83,8 @@ export const courses = [
     ],
   },
   {
-    emoji: "PRO",
+    image:
+      "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/9b3749a0-8858-48bd-ac8c-5b938744a67b/9b3749a0-8858-48bd-ac8c-5b938744a67b-16117133.png",
     title: "Робототехника на Arduino 15-17 лет",
     description:
       "Углубленный инженерный формат: проектирование решений, подбор компонентов, работа с протоколами и отладкой.",
@@ -74,7 +96,8 @@ export const courses = [
     ],
   },
   {
-    emoji: "CUP",
+    image:
+      "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/ea3e732e-3122-4ebd-a66f-7d9d29d864df/ea3e732e-3122-4ebd-a66f-7d9d29d864df-16117193.png",
     title: "Соревновательная группа",
     description:
       "Продвинутый формат для тех, кто уже имеет базу и хочет готовиться к турнирам и работать на результат.",

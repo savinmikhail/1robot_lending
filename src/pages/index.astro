@@ -7,16 +7,12 @@ import { courses, pricing, site } from "../data/site";
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <span class="brand-mark">+1</span>
-        <span>
-          <strong>{site.title}</strong>
-          <small>Центр робототехники для детей</small>
-        </span>
+        <img src={site.logo} alt={site.title} />
       </a>
 
       <nav class="nav">
         <a href="#courses">Курсы</a>
-        <a href="#pricing">Абонементы</a>
+        <a href="#pricing">Услуги и цены</a>
         <a href="#teacher">Преподаватель</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -50,22 +46,10 @@ import { courses, pricing, site } from "../data/site";
       </div>
 
       <article class="card hero-visual">
-        <div class="hero-screen">
-          <div class="hero-grid"></div>
-          <div class="hero-chip hero-chip-primary">EV3</div>
-          <div class="hero-chip hero-chip-secondary">Arduino</div>
-          <div class="hero-chip hero-chip-tertiary">Соревнования</div>
-          <div class="hero-orbit hero-orbit-a"></div>
-          <div class="hero-orbit hero-orbit-b"></div>
-          <div class="hero-core">
-            <span>+1</span>
-            <small>Робот</small>
-          </div>
-        </div>
-
+        <div class="hero-screen" style={`background-image: linear-gradient(rgba(23, 48, 79, 0.18), rgba(23, 48, 79, 0.18)), url(${site.heroImage})`}></div>
         <div class="hero-note">
           <span>Направления</span>
-          <strong>LEGO EV3, Arduino и соревновательная подготовка</strong>
+          <strong>EV3 · Arduino · Соревнования</strong>
         </div>
       </article>
     </section>
@@ -74,15 +58,16 @@ import { courses, pricing, site } from "../data/site";
       <div class="section-label">Курсы</div>
       <h2 class="section-title">Программы по возрастам и уровню подготовки</h2>
       <p class="section-copy">
-        Центр предоставляет 5 курсов по разным направлениям и для разных возрастов. Обучение идет через проекты:
-        ребенок собирает, программирует, тестирует и доводит решение до результата.
+        Сохранил логику исходного лендинга: сначала курсы, затем абонементы, преподаватель, контакты и форма заявки.
       </p>
 
       <div class="course-grid">
         {
           courses.map((course) => (
             <article class="card course-card">
-              <div class="course-code">{course.emoji}</div>
+              <div class="course-image-wrap">
+                <img class="course-image" src={course.image} alt={course.title} loading="lazy" />
+              </div>
               <h3>{course.title}</h3>
               <p>{course.description}</p>
               <ul>
@@ -101,8 +86,7 @@ import { courses, pricing, site } from "../data/site";
           <h2 class="section-title">Стоимость обучения</h2>
         </div>
         <p class="section-copy pricing-copy">
-          Каждый абонемент привязан к возрасту и длительности занятий. Структуру и детали можно позже доработать,
-          но на старте переносим текущую сетку почти без изменений.
+          Текущая тарифная сетка перенесена без изменения логики: возрастная группа, цена, длительность занятий и размер группы.
         </p>
       </div>
 
@@ -130,35 +114,35 @@ import { courses, pricing, site } from "../data/site";
       </div>
 
       <div class="teacher-showcase">
-        <div class="card teacher-panel teacher-panel-main">
-          <span>Практика</span>
-          <strong>Проекты, сборка, код, тестирование</strong>
-        </div>
-        <div class="card teacher-panel">
-          <span>Подход</span>
-          <strong>Небольшие группы и внимание к каждому ученику</strong>
-        </div>
-        <div class="card teacher-panel">
-          <span>Результат</span>
-          <strong>Инженерное мышление и участие в соревнованиях</strong>
-        </div>
+        <figure class="card gallery-main">
+          <img src={site.gallery[0]} alt="Занятия по робототехнике" loading="lazy" />
+        </figure>
+        <figure class="card gallery-side">
+          <img src={site.gallery[1]} alt="Ученики на занятиях" loading="lazy" />
+        </figure>
+        <figure class="card gallery-side">
+          <img src={site.gallery[2]} alt="Проекты учеников" loading="lazy" />
+        </figure>
       </div>
     </section>
 
     <section id="contacts" class="container section">
       <div class="contact-grid">
         <article class="card contact-card">
+          <img class="contact-icon" src={site.contactIcons.address} alt="" loading="lazy" />
           <span class="contact-label">Адрес</span>
           <h3>{site.address}</h3>
         </article>
 
         <article class="card contact-card">
+          <img class="contact-icon" src={site.contactIcons.time} alt="" loading="lazy" />
           <span class="contact-label">Время работы</span>
           <h3>{site.worktime[0]}</h3>
           <p>{site.worktime[1]}</p>
         </article>
 
         <article class="card contact-card">
+          <img class="contact-icon" src={site.contactIcons.contact} alt="" loading="lazy" />
           <span class="contact-label">Для связи</span>
           <h3><a href={site.phoneHref}>{site.phone}</a></h3>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -169,11 +153,14 @@ import { courses, pricing, site } from "../data/site";
     <section id="lead-form" class="container section">
       <article class="card lead-card">
         <div class="lead-copy">
-          <div class="section-label">Оставьте заявку</div>
-          <h2 class="section-title">Запишем на подходящий курс</h2>
-          <p class="section-copy">
-            Оставьте контакты, и мы подберем программу по возрасту, уровню подготовки и интересам ребенка.
-          </p>
+          <div class="lead-cover" style={`background-image: linear-gradient(rgba(23, 48, 79, 0.18), rgba(23, 48, 79, 0.18)), url(${site.formImage})`}></div>
+          <div class="lead-copy-inner">
+            <div class="section-label">Оставьте заявку</div>
+            <h2 class="section-title">Запишем на подходящий курс</h2>
+            <p class="section-copy">
+              Оставьте контакты, и мы подберем программу по возрасту, уровню подготовки и интересам ребенка.
+            </p>
+          </div>
         </div>
 
         <form class="lead-form" id="leadForm">
@@ -208,6 +195,24 @@ import { courses, pricing, site } from "../data/site";
         </form>
       </article>
     </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>{site.title}</h3>
+          <p>Центр соревновательной робототехники</p>
+        </div>
+        <div class="footer-links">
+          <a href="#courses">Курсы</a>
+          <a href="#pricing">Услуги и цены</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <div class="footer-contacts">
+          <a href={site.phoneHref}>{site.phone}</a>
+          <span>{site.address}</span>
+        </div>
+      </div>
+    </footer>
   </main>
 
   <script>
@@ -227,9 +232,7 @@ import { courses, pricing, site } from "../data/site";
         try {
           const response = await fetch("/api/lead", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           });
 
@@ -255,9 +258,9 @@ import { courses, pricing, site } from "../data/site";
       position: sticky;
       top: 0;
       z-index: 40;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      background: rgba(8, 16, 29, 0.78);
-      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23, 48, 79, 0.08);
+      background: rgba(255, 253, 245, 0.92);
+      backdrop-filter: blur(10px);
     }
 
     .header-inner {
@@ -268,40 +271,13 @@ import { courses, pricing, site } from "../data/site";
       padding: 16px 0;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 20px;
-      line-height: 1.1;
-    }
-
-    .brand small {
-      display: block;
-      margin-top: 4px;
-      color: var(--soft);
-      font-size: 12px;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.2));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      font-weight: 800;
-      color: #dff7ff;
+    .brand img {
+      height: 42px;
+      width: auto;
     }
 
     .nav {
       display: flex;
-      align-items: center;
       gap: 24px;
       color: var(--muted);
     }
@@ -312,7 +288,7 @@ import { courses, pricing, site } from "../data/site";
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
       gap: 28px;
       align-items: stretch;
       padding: 56px 0 40px;
@@ -320,9 +296,9 @@ import { courses, pricing, site } from "../data/site";
 
     .hero-copy h1 {
       margin: 20px 0 0;
-      font-size: clamp(38px, 5.5vw, 72px);
-      line-height: 0.98;
-      max-width: 820px;
+      font-size: clamp(38px, 5.5vw, 68px);
+      line-height: 1;
+      max-width: 760px;
     }
 
     .hero-copy p {
@@ -365,110 +341,15 @@ import { courses, pricing, site } from "../data/site";
 
     .hero-visual {
       padding: 20px;
-      min-height: 100%;
+      background: linear-gradient(180deg, rgba(255, 246, 141, 0.24), rgba(255, 255, 255, 0.96));
     }
 
     .hero-screen {
-      position: relative;
-      overflow: hidden;
-      min-height: 420px;
+      min-height: 430px;
       border-radius: 24px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.3), transparent 25%),
-        radial-gradient(circle at 80% 30%, rgba(34, 197, 94, 0.26), transparent 22%),
-        linear-gradient(180deg, rgba(8, 16, 29, 0.55), rgba(8, 16, 29, 0.9));
-      border: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1), transparent 90%);
-    }
-
-    .hero-core {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-      width: 148px;
-      height: 148px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.8), rgba(14, 165, 233, 0.35));
-      box-shadow:
-        0 0 0 18px rgba(56, 189, 248, 0.08),
-        0 0 80px rgba(56, 189, 248, 0.32);
-      text-align: center;
-    }
-
-    .hero-core span {
-      display: block;
-      font-size: 48px;
-      font-weight: 800;
-      line-height: 1;
-      color: #031019;
-    }
-
-    .hero-core small {
-      display: block;
-      margin-top: 4px;
-      font-size: 14px;
-      color: rgba(3, 16, 25, 0.8);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-    }
-
-    .hero-chip {
-      position: absolute;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(191, 219, 254, 0.22);
-      background: rgba(15, 23, 42, 0.74);
-      color: #dbeafe;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 12px;
-    }
-
-    .hero-chip-primary {
-      top: 18%;
-      left: 10%;
-    }
-
-    .hero-chip-secondary {
-      right: 8%;
-      top: 24%;
-    }
-
-    .hero-chip-tertiary {
-      left: 14%;
-      bottom: 16%;
-    }
-
-    .hero-orbit {
-      position: absolute;
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 50%;
-    }
-
-    .hero-orbit-a {
-      width: 300px;
-      height: 300px;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .hero-orbit-b {
-      width: 390px;
-      height: 390px;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-      border-style: dashed;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(23, 48, 79, 0.1);
     }
 
     .hero-note {
@@ -478,10 +359,11 @@ import { courses, pricing, site } from "../data/site";
       color: var(--muted);
     }
 
-    .hero-note span {
+    .hero-note span,
+    .contact-label {
       font-size: 12px;
-      text-transform: uppercase;
       letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--soft);
     }
 
@@ -507,10 +389,20 @@ import { courses, pricing, site } from "../data/site";
 
     .course-card,
     .pricing-card,
-    .contact-card,
-    .teacher-panel,
-    .lead-card {
+    .contact-card {
       padding: 24px;
+    }
+
+    .course-image-wrap {
+      overflow: hidden;
+      border-radius: 20px;
+      background: #eef5ff;
+    }
+
+    .course-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
     }
 
     .course-card h3,
@@ -540,7 +432,6 @@ import { courses, pricing, site } from "../data/site";
     .course-card li {
       position: relative;
       padding-left: 18px;
-      color: var(--text);
       line-height: 1.5;
     }
 
@@ -552,22 +443,8 @@ import { courses, pricing, site } from "../data/site";
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.14);
-    }
-
-    .course-code {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 68px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      color: #e0f7ff;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      background: #4fd873;
+      box-shadow: 0 0 0 6px rgba(112, 236, 148, 0.2);
     }
 
     .pricing-head,
@@ -594,8 +471,8 @@ import { courses, pricing, site } from "../data/site";
       margin-top: 8px;
       color: var(--soft);
       font-size: 14px;
-      text-transform: uppercase;
       letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .pricing-card .button {
@@ -605,55 +482,69 @@ import { courses, pricing, site } from "../data/site";
 
     .teacher-showcase {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 18px;
     }
 
-    .teacher-panel {
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background:
-        linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.86)),
-        var(--panel);
+    .gallery-main,
+    .gallery-side {
+      margin: 0;
+      overflow: hidden;
     }
 
-    .teacher-panel-main {
+    .gallery-main {
       min-height: 378px;
       grid-row: span 2;
-      background:
-        radial-gradient(circle at top right, rgba(34, 197, 94, 0.2), transparent 24%),
-        linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.9));
     }
 
-    .teacher-panel span,
-    .contact-label {
-      color: var(--soft);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 12px;
+    .gallery-main img,
+    .gallery-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .teacher-panel strong {
-      display: block;
-      margin-top: 12px;
-      font-size: 28px;
-      line-height: 1.2;
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      margin-bottom: 18px;
+    }
+
+    .lead-card {
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .lead-copy {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #f6f9ff;
+    }
+
+    .lead-cover {
+      min-height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .lead-copy-inner {
+      padding: 24px;
     }
 
     .lead-form {
       display: grid;
       gap: 14px;
+      padding: 24px;
     }
 
     .field {
       width: 100%;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(23, 48, 79, 0.14);
       border-radius: 18px;
       padding: 16px 18px;
+      background: #fff;
       color: var(--text);
-      background: rgba(15, 23, 42, 0.6);
       outline: none;
     }
 
@@ -662,8 +553,8 @@ import { courses, pricing, site } from "../data/site";
     }
 
     .field:focus {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+      border-color: rgba(81, 217, 121, 0.55);
+      box-shadow: 0 0 0 4px rgba(112, 236, 148, 0.16);
     }
 
     .field-area {
@@ -683,16 +574,52 @@ import { courses, pricing, site } from "../data/site";
     }
 
     .form-status[data-state="success"] {
-      color: #86efac;
+      color: #15803d;
     }
 
     .form-status[data-state="error"] {
-      color: #fca5a5;
+      color: #dc2626;
     }
 
     .policy {
       color: var(--soft);
       font-size: 13px;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      padding: 42px 0;
+      background: linear-gradient(135deg, #fff68d, #70ec94);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .footer-inner h3,
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner p,
+    .footer-contacts span {
+      margin-top: 10px;
+      color: rgba(23, 48, 79, 0.8);
+      line-height: 1.6;
+    }
+
+    .footer-links,
+    .footer-contacts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a,
+    .footer-contacts a {
+      font-weight: 600;
     }
 
     @media (max-width: 1100px) {
@@ -717,7 +644,7 @@ import { courses, pricing, site } from "../data/site";
         grid-template-columns: 1fr;
       }
 
-      .teacher-panel-main {
+      .gallery-main {
         min-height: 240px;
         grid-row: auto;
       }
@@ -738,7 +665,8 @@ import { courses, pricing, site } from "../data/site";
       .stats,
       .course-grid,
       .pricing-grid,
-      .contact-grid {
+      .contact-grid,
+      .footer-inner {
         grid-template-columns: 1fr;
       }
 
@@ -747,32 +675,12 @@ import { courses, pricing, site } from "../data/site";
       }
 
       .hero-screen {
-        min-height: 340px;
-      }
-
-      .hero-orbit-b {
-        width: 300px;
-        height: 300px;
-      }
-
-      .hero-orbit-a {
-        width: 230px;
-        height: 230px;
-      }
-
-      .hero-core {
-        width: 118px;
-        height: 118px;
-      }
-
-      .hero-core span {
-        font-size: 38px;
+        min-height: 320px;
       }
 
       .course-card h3,
       .pricing-card h3,
-      .contact-card h3,
-      .teacher-panel strong {
+      .contact-card h3 {
         font-size: 22px;
       }
 
