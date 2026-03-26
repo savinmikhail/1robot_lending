@@ -1,0 +1,19 @@
+{
+  "name": "1robot",
+  "version": "1.0.0",
+  "description": "Landing page for +1 Robot on Astro",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/node": "^10.0.4",
+    "astro": "^6.1.0",
+    "nodemailer": "^8.0.4"
+  }
+}

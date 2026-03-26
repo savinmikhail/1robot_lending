@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: one-robot
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4321:4321"
