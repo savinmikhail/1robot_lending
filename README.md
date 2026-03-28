@@ -112,6 +112,59 @@ sudo nginx -t
 sudo certbot --nginx -d your-domain.ru
 ```
 
+## GitHub Actions
+
+The repository includes two workflows:
+
+- `.github/workflows/ci.yml`: runs on every push and pull request
+- `.github/workflows/deploy-tag.yml`: manual production deploy by tag
+
+### CI checks
+
+CI performs only non-interactive checks that work in this repository:
+
+- `npm ci`
+- `npm run build`
+- `docker build`
+- smoke test against the built server for `/`, `/robots.txt`, and `/sitemap.xml`
+
+### Manual tag deploy
+
+Deploy is intentionally manual and tag-based.
+
+Expected server-side setup:
+
+- repository is already cloned on the server
+- `.env` already exists on the server
+- Docker and Docker Compose are installed
+- the deploy user can run `docker compose`
+
+Required GitHub Actions secrets:
+
+```text
+DEPLOY_HOST
+DEPLOY_PORT
+DEPLOY_USER
+DEPLOY_PATH
+DEPLOY_SSH_KEY
+```
+
+Expected values:
+
+- `DEPLOY_HOST`: public IP or hostname of the server
+- `DEPLOY_PORT`: SSH port, usually `22`
+- `DEPLOY_USER`: SSH user used for deploys
+- `DEPLOY_PATH`: absolute path to the repository on the server, for example `/opt/1robot`
+- `DEPLOY_SSH_KEY`: private SSH key stored as a GitHub secret
+
+Deploy flow:
+
+1. Create and push a Git tag.
+2. Open GitHub Actions.
+3. Run `Deploy Tag`.
+4. Enter the tag name.
+5. The workflow connects over SSH, fetches tags, checks out the selected tag on the server, and runs `docker compose up -d --build`.
+
 ## Content Updates
 
 Most non-structural site changes belong in `src/data/site.ts`.

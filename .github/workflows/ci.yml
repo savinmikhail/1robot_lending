@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: 127.0.0.1
+      PORT: 45123
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build
+
+      - name: Build Docker image
+        run: docker build -t 1robot-ci:${{ github.sha }} .
+
+      - name: Start app for smoke tests
+        run: |
+          node ./dist/server/entry.mjs > /tmp/1robot.log 2>&1 &
+          echo $! > /tmp/1robot.pid
+
+      - name: Wait for app
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent "http://${HOST}:${PORT}/" > /tmp/homepage.html; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Application did not become ready in time."
+          cat /tmp/1robot.log
+          exit 1
+
+      - name: Smoke test homepage
+        run: |
+          grep -q "<title>" /tmp/homepage.html
+          grep -q "Робототехника" /tmp/homepage.html
+
+      - name: Smoke test crawlability endpoints
+        run: |
+          curl --fail --silent "http://${HOST}:${PORT}/robots.txt" | grep -q "Sitemap:"
+          curl --fail --silent "http://${HOST}:${PORT}/sitemap.xml" | grep -q "<loc>"
+
+      - name: Stop app
+        if: always()
+        run: |
+          if [ -f /tmp/1robot.pid ]; then
+            kill "$(cat /tmp/1robot.pid)" || true
+          fi
+          if [ -f /tmp/1robot.log ]; then
+            cat /tmp/1robot.log
+          fi
