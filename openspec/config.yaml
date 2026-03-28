@@ -1,20 +1,30 @@
 schema: spec-driven
+context: |
+  Canonical project reference: README.md in the repository root.
+  Use README.md for product purpose, stack, environment variables, deployment model,
+  and file ownership. Do not restate those details here unless OpenSpec-specific rules
+  require it.
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+  Project summary:
+  - Marketing site for the +1 Robot robotics center
+  - Astro 6 with @astrojs/node in standalone server mode
+  - One server-side API endpoint for SMTP lead delivery
+  - Production deployment is a Dockerized Node app behind nginx
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Editing conventions:
+  - Prefer small, focused changes
+  - Keep business content in src/data/site.ts
+  - Preserve the existing visual language unless the change is explicitly a redesign
+  - Avoid introducing new infrastructure without a clear need
+
+rules:
+  proposal:
+    - Reference README.md for existing architecture and deployment facts instead of copying them.
+    - State only the delta from current behavior.
+    - Include explicit non-goals when a change is scoped.
+  design:
+    - Cover only decisions that are new or affected by the change.
+    - If a decision depends on current architecture, cite README.md as the baseline.
+  tasks:
+    - Keep tasks implementation-oriented and sequential.
+    - Prefer tasks that map cleanly to concrete files or behaviors.
