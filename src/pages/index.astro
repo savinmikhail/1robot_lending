@@ -1,9 +1,65 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { courses, pricing, site } from "../data/site";
+
+const canonical = new URL(site.seo.canonicalPath, site.siteUrl).toString();
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": [site.organization.type, "LocalBusiness"],
+    name: site.seo.siteName,
+    url: canonical,
+    description: site.seo.description,
+    image: site.ogImage,
+    logo: site.logo,
+    telephone: site.phone,
+    email: site.email,
+    areaServed: site.organization.areaServed,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address,
+      addressLocality: site.city,
+      addressCountry: site.organization.addressCountry,
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        telephone: site.phone,
+        email: site.email,
+        areaServed: site.organization.areaServed,
+        availableLanguage: ["ru"],
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: site.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
 ---
 
-<BaseLayout title={site.title} description={site.description}>
+<BaseLayout
+  title={site.seo.title}
+  description={site.seo.description}
+  canonical={canonical}
+  favicon={site.logo}
+  ogImage={site.ogImage}
+  ogImageAlt={site.seo.ogImageAlt}
+  robots={site.seo.robots}
+  siteName={site.seo.siteName}
+  locale={site.seo.locale}
+  jsonLd={jsonLd}
+>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
@@ -14,6 +70,7 @@ import { courses, pricing, site } from "../data/site";
         <a href="#courses">Курсы</a>
         <a href="#pricing">Услуги и цены</a>
         <a href="#teacher">Преподаватель</a>
+        <a href="#faq">FAQ</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
@@ -123,6 +180,25 @@ import { courses, pricing, site } from "../data/site";
         <figure class="card gallery-side">
           <img src={site.gallery[2]} alt="Проекты учеников" loading="lazy" />
         </figure>
+      </div>
+    </section>
+
+    <section id="faq" class="container section">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Частые вопросы о занятиях</h2>
+      <p class="section-copy">
+        Собрали короткие ответы на вопросы родителей о возрасте, подготовке, формате занятий и программе обучения.
+      </p>
+
+      <div class="faq-list">
+        {
+          site.faq.map((item) => (
+            <details class="card faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
       </div>
     </section>
 
@@ -369,7 +445,8 @@ import { courses, pricing, site } from "../data/site";
 
     .course-grid,
     .pricing-grid,
-    .contact-grid {
+    .contact-grid,
+    .faq-list {
       display: grid;
       gap: 18px;
       margin-top: 28px;
@@ -385,6 +462,10 @@ import { courses, pricing, site } from "../data/site";
 
     .contact-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .faq-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .course-card,
@@ -509,6 +590,28 @@ import { courses, pricing, site } from "../data/site";
       height: 42px;
       object-fit: contain;
       margin-bottom: 18px;
+    }
+
+    .faq-item {
+      padding: 24px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
     }
 
     .lead-card {
@@ -665,6 +768,7 @@ import { courses, pricing, site } from "../data/site";
       .stats,
       .course-grid,
       .pricing-grid,
+      .faq-list,
       .contact-grid,
       .footer-inner {
         grid-template-columns: 1fr;

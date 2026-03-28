@@ -2,9 +2,28 @@
 interface Props {
   title: string;
   description: string;
+  canonical: string;
+  favicon?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  robots?: string;
+  siteName?: string;
+  locale?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  favicon,
+  ogImage,
+  ogImageAlt,
+  robots = "index,follow,max-image-preview:large",
+  siteName,
+  locale = "ru_RU",
+  jsonLd,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -14,10 +33,30 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {favicon && <link rel="icon" href={favicon} type="image/png" />}
+    {favicon && <link rel="apple-touch-icon" href={favicon} />}
     <meta name="format-detection" content="telephone=no" />
+    <meta property="og:locale" content={locale} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {siteName && <meta property="og:site_name" content={siteName} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
     <style is:global>
       :root {
         --bg: #fffdf5;
