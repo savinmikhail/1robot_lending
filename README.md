@@ -116,7 +116,7 @@ sudo certbot --nginx -d your-domain.ru
 
 The repository includes two workflows:
 
-- `.github/workflows/ci.yml`: runs on every push and pull request
+- `.github/workflows/ci.yml`: runs on every branch push, tag push, and pull request
 - `.github/workflows/deploy-tag.yml`: manual production deploy by tag
 
 ### CI checks
