@@ -157,6 +157,18 @@ Expected values:
 - `DEPLOY_PATH`: absolute path to the repository on the server, for example `/opt/1robot`
 - `DEPLOY_SSH_KEY`: private SSH key stored as a GitHub secret
 
+`DEPLOY_SSH_KEY` can be stored in either of these formats:
+
+- raw multiline private key including `-----BEGIN ...-----` and `-----END ...-----`
+- base64-encoded private key
+
+Examples:
+
+```bash
+cat ~/.ssh/id_ed25519
+base64 -w0 ~/.ssh/id_ed25519
+```
+
 Deploy flow:
 
 1. Create and push a Git tag.
