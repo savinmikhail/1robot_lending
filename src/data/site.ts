@@ -1,5 +1,5 @@
 export const site = {
-  siteUrl: "https://1robot-barnaul.ru",
+  siteUrl: "https://plus1robot.ru",
   city: "Барнаул",
   title: "+1 Робот",
   description:
