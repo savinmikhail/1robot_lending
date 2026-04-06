@@ -52,7 +52,7 @@ const jsonLd = [
   title={site.seo.title}
   description={site.seo.description}
   canonical={canonical}
-  favicon={site.logo}
+  favicon={site.favicon}
   ogImage={site.ogImage}
   ogImageAlt={site.seo.ogImageAlt}
   robots={site.seo.robots}
@@ -266,7 +266,14 @@ const jsonLd = [
           <button class="button" type="submit">Отправить заявку</button>
           <p class="form-status" id="formStatus" aria-live="polite"></p>
           <p class="policy">
-            Нажимая на кнопку, вы соглашаетесь на обработку персональных данных и политику конфиденциальности.
+            Нажимая на кнопку, вы соглашаетесь на обработку персональных данных и
+            <a
+              class="policy-link"
+              href="/Политика_конфедициальности_Дарье_Рашитовне_3.docx"
+              download="Политика_конфедициальности_Дарье_Рашитовне_3.docx"
+            >
+              политикой конфиденциальности
+            </a>.
           </p>
         </form>
       </article>
@@ -687,6 +694,18 @@ const jsonLd = [
     .policy {
       color: var(--soft);
       font-size: 13px;
+    }
+
+    .policy-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.18em;
+    }
+
+    .policy-link:hover {
+      color: #0f2741;
     }
 
     .site-footer {

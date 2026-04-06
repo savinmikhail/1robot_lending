@@ -15,6 +15,7 @@ export const site = {
     ogImageAlt:
       "Занятия по робототехнике для детей в центре +1 Робот в Барнауле",
   },
+  favicon: "/favicon.png",
   logo: "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/bc9a6596-26f0-450c-884f-23cec37aaaf8/bc9a6596-26f0-450c-884f-23cec37aaaf8-16129618.png",
   heroImage:
     "https://90f1661d-2ff4-4f29-b07c-0e47453ca691.selstorage.ru/site1144350/bc1ccc0c-e837-4fe4-a723-d6ca9428d098/bc1ccc0c-e837-4fe4-a723-d6ca9428d098-16129619.png",

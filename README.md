@@ -74,6 +74,15 @@ Run the dev server:
 npm run dev
 ```
 
+For the Dockerized local app on `http://localhost:4321`, use Make targets:
+
+```bash
+make up
+make down
+make restart
+make logs
+```
+
 Build production output:
 
 ```bash
