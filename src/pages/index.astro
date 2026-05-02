@@ -5,6 +5,7 @@ import { courses, pricing, pricingOptions, site } from "../data/site";
 const canonical = new URL(site.seo.canonicalPath, site.siteUrl).toString();
 const defaultPricingOption = pricingOptions.find((option) => option.lessons === 8) ?? pricingOptions[0];
 const priceFormatter = new Intl.NumberFormat("ru-RU");
+const firstSubscriptionDiscount = 25;
 
 const formatPrice = (value: number) => `${priceFormatter.format(Math.round(value))} ₽`;
 
@@ -12,6 +13,14 @@ const getDiscountedPrice = (lessonPrice: number, lessons: number, discount: numb
   Math.round(lessonPrice * lessons * (1 - discount / 100));
 
 const getBasePrice = (lessonPrice: number, lessons: number) => lessonPrice * lessons;
+const getDiscountLabel = (discount: number, savings: number, isFirstSubscription: boolean) => {
+  if (discount === 0) return "Без скидки";
+  if (isFirstSubscription) {
+    return `Скидка ${discount}% · включая ${firstSubscriptionDiscount}% на первый абонемент · экономия ${formatPrice(savings)}`;
+  }
+
+  return `Скидка ${discount}% · экономия ${formatPrice(savings)}`;
+};
 
 const jsonLd = [
   {
@@ -175,23 +184,29 @@ const jsonLd = [
 
       <div class="pricing-controls" data-pricing-controls>
         <div class="pricing-controls-copy">
-          <p>Выберите количество занятий в месяц</p>
+          <p>Выберите количество занятий в месяц и отметьте, если оформляете первый абонемент.</p>
         </div>
-        <div class="pricing-options" role="radiogroup" aria-label="Количество занятий в месяц">
-          {
-            pricingOptions.map((option) => (
-              <label class="pricing-option">
-                <input
-                  type="radio"
-                  name="pricing-lessons"
-                  value={String(option.lessons)}
-                  data-discount={String(option.discount)}
-                  checked={option.lessons === defaultPricingOption.lessons}
-                />
-                <span>{option.label}</span>
-              </label>
-            ))
-          }
+        <div class="pricing-controls-inputs">
+          <div class="pricing-options" role="radiogroup" aria-label="Количество занятий в месяц">
+            {
+              pricingOptions.map((option) => (
+                <label class="pricing-option">
+                  <input
+                    type="radio"
+                    name="pricing-lessons"
+                    value={String(option.lessons)}
+                    data-discount={String(option.discount)}
+                    checked={option.lessons === defaultPricingOption.lessons}
+                  />
+                  <span>{option.label}</span>
+                </label>
+              ))
+            }
+          </div>
+          <label class="pricing-first-option">
+            <input type="checkbox" name="pricing-first-subscription" data-first-subscription />
+            <span>Это мой первый абонемент</span>
+          </label>
         </div>
       </div>
 
@@ -220,11 +235,7 @@ const jsonLd = [
                   {formatPrice(basePrice)}
                 </div>
                 <div class="price-discount" data-discount-label>
-                  {
-                    defaultPricingOption.discount > 0
-                      ? `Скидка ${defaultPricingOption.discount}% · экономия ${formatPrice(savings)}`
-                      : "Без скидки"
-                  }
+                  {getDiscountLabel(defaultPricingOption.discount, savings, false)}
                 </div>
                 <p data-details>{details}</p>
                 <p>{item.group}</p>
@@ -420,9 +431,20 @@ const jsonLd = [
     const credentialClose = credentialModal?.querySelector("[data-credential-close]");
     const pricingControls = document.querySelector("[data-pricing-controls]");
     const pricingCards = document.querySelectorAll("[data-lesson-price]");
+    const firstSubscriptionCheckbox = pricingControls?.querySelector("[data-first-subscription]");
+    const firstSubscriptionDiscount = 25;
 
     const formatPricingValue = (value) =>
       `${new Intl.NumberFormat("ru-RU").format(Math.round(value))} ₽`;
+
+    const getPricingDiscountLabel = (discount, savings, isFirstSubscription) => {
+      if (discount === 0) return "Без скидки";
+      if (isFirstSubscription) {
+        return `Скидка ${discount}% · включая ${firstSubscriptionDiscount}% на первый абонемент · экономия ${formatPricingValue(savings)}`;
+      }
+
+      return `Скидка ${discount}% · экономия ${formatPricingValue(savings)}`;
+    };
 
     if (form instanceof HTMLFormElement && status instanceof HTMLElement) {
       form.addEventListener("submit", async (event) => {
@@ -458,7 +480,7 @@ const jsonLd = [
     }
 
     if (pricingControls instanceof HTMLElement && pricingCards.length > 0) {
-      const updatePricingCards = (lessons, discount) => {
+      const updatePricingCards = (lessons, discount, isFirstSubscription) => {
         pricingCards.forEach((card) => {
           if (!(card instanceof HTMLElement)) return;
 
@@ -481,23 +503,39 @@ const jsonLd = [
           }
 
           const fullPrice = lessonPrice * lessons;
-          const discountedPrice = Math.round(fullPrice * (1 - discount / 100));
+          const totalDiscount = discount + (isFirstSubscription ? firstSubscriptionDiscount : 0);
+          const discountedPrice = Math.round(fullPrice * (1 - totalDiscount / 100));
           const savings = fullPrice - discountedPrice;
 
           priceElement.textContent = formatPricingValue(discountedPrice);
           basePriceElement.textContent = formatPricingValue(fullPrice);
-          basePriceElement.classList.toggle("is-hidden", discount === 0);
-          discountElement.textContent =
-            discount > 0 ? `Скидка ${discount}% · экономия ${formatPricingValue(savings)}` : "Без скидки";
+          basePriceElement.classList.toggle("is-hidden", totalDiscount === 0);
+          discountElement.textContent = getPricingDiscountLabel(totalDiscount, savings, isFirstSubscription);
           detailsElement.textContent = `${lessons} занятий по ${lessonDuration} минут`;
         });
       };
 
+      const syncPricingState = () => {
+        const checkedLessons = pricingControls.querySelector('input[name="pricing-lessons"]:checked');
+        if (!(checkedLessons instanceof HTMLInputElement)) return;
+
+        updatePricingCards(
+          Number(checkedLessons.value),
+          Number(checkedLessons.dataset.discount ?? 0),
+          firstSubscriptionCheckbox instanceof HTMLInputElement && firstSubscriptionCheckbox.checked,
+        );
+      };
+
       pricingControls.addEventListener("change", (event) => {
         const target = event.target;
-        if (!(target instanceof HTMLInputElement) || target.name !== "pricing-lessons") return;
+        if (
+          !(target instanceof HTMLInputElement) ||
+          (target.name !== "pricing-lessons" && target.name !== "pricing-first-subscription")
+        ) {
+          return;
+        }
 
-        updatePricingCards(Number(target.value), Number(target.dataset.discount ?? 0));
+        syncPricingState();
       });
     }
 
@@ -836,6 +874,13 @@ const jsonLd = [
       color: var(--soft);
     }
 
+    .pricing-controls-inputs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
     .pricing-options {
       display: inline-flex;
       flex-wrap: wrap;
@@ -877,6 +922,22 @@ const jsonLd = [
       background: linear-gradient(135deg, var(--accent), #00a3ff);
       border-color: transparent;
       box-shadow: 0 18px 32px rgba(13, 102, 255, 0.24);
+    }
+
+    .pricing-first-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pricing-first-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .pricing-card .price {
@@ -1266,6 +1327,10 @@ const jsonLd = [
         width: 100%;
       }
 
+      .pricing-controls-inputs {
+        align-items: stretch;
+      }
+
       .pricing-option {
         flex: 1 1 0;
       }
@@ -1273,6 +1338,10 @@ const jsonLd = [
       .pricing-option span {
         width: 100%;
         min-width: 0;
+      }
+
+      .pricing-first-option {
+        justify-content: flex-start;
       }
     }
 
