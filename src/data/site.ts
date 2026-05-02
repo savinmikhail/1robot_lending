@@ -73,6 +73,20 @@ export const site = {
       },
     ],
   },
+  gallery: [
+    {
+      image: "/gallery/workbench.jpg",
+      alt: "Рабочее место для сборки и пайки в центре +1 Робот",
+    },
+    {
+      image: "/gallery/robotics-projects-and-award.jpg",
+      alt: "Учебные модели и награда участников Робокап Россия 2024",
+    },
+    {
+      image: "/gallery/classroom.jpg",
+      alt: "Учебный стол и экран для занятий в центре +1 Робот",
+    },
+  ],
   faq: [
     {
       question: "С какого возраста можно записаться на робототехнику?",

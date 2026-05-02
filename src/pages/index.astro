@@ -296,6 +296,45 @@ const jsonLd = [
       </div>
     </section>
 
+    <section id="gallery" class="container section">
+      <div class="teacher-credentials gallery-card">
+        <div class="teacher-credentials-head">
+          <div>
+            <div class="teacher-credentials-label">Фотогалерея</div>
+            <h3>Как выглядит пространство для занятий</h3>
+          </div>
+
+          <div class="teacher-credentials-controls">
+            <button class="credential-nav" type="button" data-gallery-prev aria-label="Предыдущее фото">
+              ←
+            </button>
+            <button class="credential-nav" type="button" data-gallery-next aria-label="Следующее фото">
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="credential-viewport gallery-viewport" data-gallery-viewport>
+          {
+            site.gallery.map((item, index) => (
+              <button
+                class="credential-slide gallery-slide"
+                type="button"
+                data-credential-trigger
+                data-image={item.image}
+                data-alt={item.alt}
+                aria-label={`Открыть фото ${index + 1}`}
+              >
+                <img src={item.image} alt={item.alt} loading="lazy" />
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="teacher-credentials-hint">Нажмите на фото, чтобы открыть его крупнее.</p>
+      </div>
+    </section>
+
     <section id="faq" class="container section">
       <div class="section-label">FAQ</div>
       <h2 class="section-title">Частые вопросы о занятиях</h2>
@@ -425,6 +464,9 @@ const jsonLd = [
     const credentialViewport = document.querySelector("[data-credential-viewport]");
     const credentialPrev = document.querySelector("[data-credential-prev]");
     const credentialNext = document.querySelector("[data-credential-next]");
+    const galleryViewport = document.querySelector("[data-gallery-viewport]");
+    const galleryPrev = document.querySelector("[data-gallery-prev]");
+    const galleryNext = document.querySelector("[data-gallery-next]");
     const credentialTriggers = document.querySelectorAll("[data-credential-trigger]");
     const credentialModal = document.querySelector("#credentialModal");
     const credentialModalImage = credentialModal?.querySelector(".credential-modal-image");
@@ -539,21 +581,26 @@ const jsonLd = [
       });
     }
 
-    if (credentialViewport instanceof HTMLElement) {
-      const slideWidth = () => credentialViewport.clientWidth + 18;
+    const setupCarousel = (viewport, prevButton, nextButton) => {
+      if (!(viewport instanceof HTMLElement)) return;
 
-      if (credentialPrev instanceof HTMLButtonElement) {
-        credentialPrev.addEventListener("click", () => {
-          credentialViewport.scrollBy({ left: -slideWidth(), behavior: "smooth" });
+      const slideWidth = () => viewport.clientWidth + 18;
+
+      if (prevButton instanceof HTMLButtonElement) {
+        prevButton.addEventListener("click", () => {
+          viewport.scrollBy({ left: -slideWidth(), behavior: "smooth" });
         });
       }
 
-      if (credentialNext instanceof HTMLButtonElement) {
-        credentialNext.addEventListener("click", () => {
-          credentialViewport.scrollBy({ left: slideWidth(), behavior: "smooth" });
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.addEventListener("click", () => {
+          viewport.scrollBy({ left: slideWidth(), behavior: "smooth" });
         });
       }
-    }
+    };
+
+    setupCarousel(credentialViewport, credentialPrev, credentialNext);
+    setupCarousel(galleryViewport, galleryPrev, galleryNext);
 
     if (
       credentialModal instanceof HTMLDialogElement &&
@@ -1009,6 +1056,10 @@ const jsonLd = [
         #ffffff;
     }
 
+    .gallery-card {
+      margin-top: 0;
+    }
+
     .teacher-credentials-head {
       display: flex;
       align-items: start;
@@ -1084,6 +1135,12 @@ const jsonLd = [
       aspect-ratio: 0.72;
       object-fit: contain;
       background: #f8fbff;
+    }
+
+    .gallery-slide img {
+      aspect-ratio: 1.15;
+      object-fit: cover;
+      background: #eef4ff;
     }
 
     .teacher-credentials-hint {
