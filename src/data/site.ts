@@ -24,8 +24,8 @@ export const site = {
   phone: "+7 995 697-07-59",
   phoneHref: "tel:+79956970759",
   email: "Robot.1.Robot@yandex.ru",
+  vkUrl: "https://vk.ru/plus1robot",
   address: "Барнаул, Комсомольский проспект, 120, 303 кабинет",
-  worktime: ["Пн-Пт: по записи", "Сб-Вс: по записи"],
   organization: {
     type: "EducationalOrganization",
     addressCountry: "RU",

@@ -363,17 +363,17 @@ const jsonLd = [
         </article>
 
         <article class="card contact-card">
-          <img class="contact-icon" src={site.contactIcons.time} alt="" loading="lazy" />
-          <span class="contact-label">Время работы</span>
-          <h3>{site.worktime[0]}</h3>
-          <p>{site.worktime[1]}</p>
-        </article>
-
-        <article class="card contact-card">
           <img class="contact-icon" src={site.contactIcons.contact} alt="" loading="lazy" />
           <span class="contact-label">Для связи</span>
           <h3><a href={site.phoneHref}>{site.phone}</a></h3>
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p>
+            <a class="contact-social-link" href={site.vkUrl} target="_blank" rel="noreferrer">
+              <span class="contact-social-badge" aria-hidden="true">VK</span>
+              <span>ВКонтакте</span>
+              <span class="contact-social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
         </article>
       </div>
     </section>
@@ -841,6 +841,37 @@ const jsonLd = [
       margin: 14px 0 0;
       color: var(--muted);
       line-height: 1.65;
+    }
+
+    .contact-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .contact-social-link:hover {
+      color: var(--accent);
+    }
+
+    .contact-social-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0077ff, #00a3ff);
+      color: #ffffff;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-social-arrow {
+      font-size: 16px;
+      line-height: 1;
     }
 
     .course-card ul {
