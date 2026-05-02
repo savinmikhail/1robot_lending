@@ -81,6 +81,7 @@ make up
 make down
 make restart
 make logs
+make tag
 ```
 
 Build production output:
@@ -126,7 +127,7 @@ sudo certbot --nginx -d your-domain.ru
 The repository includes two workflows:
 
 - `.github/workflows/ci.yml`: runs on every branch push, tag push, and pull request
-- `.github/workflows/deploy-tag.yml`: manual production deploy by tag
+- `.github/workflows/deploy-tag.yml`: production deploy on tag push, with optional manual run by tag
 
 ### CI checks
 
@@ -137,9 +138,9 @@ CI performs only non-interactive checks that work in this repository:
 - `docker build`
 - smoke test against the built server for `/`, `/robots.txt`, and `/sitemap.xml`
 
-### Manual tag deploy
+### Tag deploy
 
-Deploy is intentionally manual and tag-based.
+Deploy is tag-based. The normal path is `make tag`, which creates the next semantic tag and pushes it to GitHub. A pushed tag automatically starts production deploy. Manual run by tag is still available from GitHub Actions.
 
 Expected server-side setup:
 
@@ -180,11 +181,17 @@ base64 -w0 ~/.ssh/id_ed25519
 
 Deploy flow:
 
-1. Create and push a Git tag.
-2. Open GitHub Actions.
-3. Run `Deploy Tag`.
-4. Enter the tag name.
-5. The workflow connects over SSH, fetches tags, checks out the selected tag on the server, and runs `docker compose up -d --build`.
+1. Ensure the working tree is clean.
+2. Run `make tag`.
+3. The target creates the next `vX.Y.Z` tag and pushes it to `origin`.
+4. GitHub Actions starts `Deploy` automatically for that tag.
+5. The workflow connects over SSH, fetches tags, checks out the selected tag on the server, and runs `make restart`.
+
+Manual fallback:
+
+1. Open GitHub Actions.
+2. Run `Deploy`.
+3. Enter the tag name.
 
 ## Content Updates
 

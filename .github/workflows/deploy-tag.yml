@@ -1,6 +1,9 @@
 name: Deploy
 
 on:
+  push:
+    tags:
+      - '*'
   workflow_dispatch:
     inputs:
       tag:
@@ -33,13 +36,14 @@ jobs:
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_TAG: ${{ inputs.tag }}
+          DEPLOY_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           ssh -i ~/.ssh/id_deploy -p "${DEPLOY_PORT}" -o BatchMode=yes -o StrictHostKeyChecking=yes "${DEPLOY_USER}@${DEPLOY_HOST}" <<EOF
           set -eu
           cd "${DEPLOY_PATH}"
-          git fetch origin --tags --prune
-          git checkout --force 'refs/tags/${DEPLOY_TAG}'
-          docker compose up -d --build
+          git fetch --all --prune --tags
+          git rev-parse "refs/tags/${DEPLOY_TAG}" >/dev/null
+          git checkout --detach "${DEPLOY_TAG}"
+          make restart
           docker image prune -f
           EOF
