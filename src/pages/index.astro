@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { courses, pricing, site } from "../data/site";
+import { courses, pricing, pricingOptions, site } from "../data/site";
 
 const canonical = new URL(site.seo.canonicalPath, site.siteUrl).toString();
+const defaultPricingOption = pricingOptions.find((option) => option.lessons === 8) ?? pricingOptions[0];
+const priceFormatter = new Intl.NumberFormat("ru-RU");
+
+const formatPrice = (value: number) => `${priceFormatter.format(Math.round(value))} ₽`;
+
+const getDiscountedPrice = (lessonPrice: number, lessons: number, discount: number) =>
+  Math.round(lessonPrice * lessons * (1 - discount / 100));
+
+const getBasePrice = (lessonPrice: number, lessons: number) => lessonPrice * lessons;
 
 const jsonLd = [
   {
@@ -156,18 +165,65 @@ const jsonLd = [
         </div>
       </div>
 
+      <div class="pricing-controls" data-pricing-controls>
+        <div class="pricing-controls-copy">
+          <p>Выберите количество занятий в месяц</p>
+        </div>
+        <div class="pricing-options" role="radiogroup" aria-label="Количество занятий в месяц">
+          {
+            pricingOptions.map((option) => (
+              <label class="pricing-option">
+                <input
+                  type="radio"
+                  name="pricing-lessons"
+                  value={String(option.lessons)}
+                  data-discount={String(option.discount)}
+                  checked={option.lessons === defaultPricingOption.lessons}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </div>
+
       <div class="pricing-grid">
         {
-          pricing.map((item) => (
-            <article class="card pricing-card">
-              <h3>{item.title}</h3>
-              <div class="price">{item.price}</div>
-              <div class="price-note">{item.note}</div>
-              <p>{item.details}</p>
-              <p>{item.group}</p>
-              <a class="button" href="#lead-form">Заявка на курс</a>
-            </article>
-          ))
+          pricing.map((item) => {
+            const discountedPrice = getDiscountedPrice(
+              item.lessonPrice,
+              defaultPricingOption.lessons,
+              defaultPricingOption.discount,
+            );
+            const basePrice = getBasePrice(item.lessonPrice, defaultPricingOption.lessons);
+            const savings = basePrice - discountedPrice;
+            const details = `${defaultPricingOption.lessons} занятий по ${item.lessonDuration} минут`;
+
+            return (
+              <article
+                class="card pricing-card"
+                data-lesson-price={String(item.lessonPrice)}
+                data-lesson-duration={String(item.lessonDuration)}
+              >
+                <h3>{item.title}</h3>
+                <div class="price" data-price>{formatPrice(discountedPrice)}</div>
+                <div class="price-note">в месяц</div>
+                <div class:list={["price-base", defaultPricingOption.discount === 0 && "is-hidden"]} data-base-price>
+                  {formatPrice(basePrice)}
+                </div>
+                <div class="price-discount" data-discount-label>
+                  {
+                    defaultPricingOption.discount > 0
+                      ? `Скидка ${defaultPricingOption.discount}% · экономия ${formatPrice(savings)}`
+                      : "Без скидки"
+                  }
+                </div>
+                <p data-details>{details}</p>
+                <p>{item.group}</p>
+                <a class="button" href="#lead-form">Заявка на курс</a>
+              </article>
+            );
+          })
         }
       </div>
     </section>
@@ -354,6 +410,11 @@ const jsonLd = [
     const credentialModal = document.querySelector("#credentialModal");
     const credentialModalImage = credentialModal?.querySelector(".credential-modal-image");
     const credentialClose = credentialModal?.querySelector("[data-credential-close]");
+    const pricingControls = document.querySelector("[data-pricing-controls]");
+    const pricingCards = document.querySelectorAll("[data-lesson-price]");
+
+    const formatPricingValue = (value) =>
+      `${new Intl.NumberFormat("ru-RU").format(Math.round(value))} ₽`;
 
     if (form instanceof HTMLFormElement && status instanceof HTMLElement) {
       form.addEventListener("submit", async (event) => {
@@ -385,6 +446,50 @@ const jsonLd = [
           status.textContent = error instanceof Error ? error.message : "Во время отправки произошла ошибка.";
           status.dataset.state = "error";
         }
+      });
+    }
+
+    if (pricingControls instanceof HTMLElement && pricingCards.length > 0) {
+      const updatePricingCards = (lessons, discount) => {
+        pricingCards.forEach((card) => {
+          if (!(card instanceof HTMLElement)) return;
+
+          const lessonPrice = Number(card.dataset.lessonPrice);
+          const lessonDuration = Number(card.dataset.lessonDuration);
+          const priceElement = card.querySelector("[data-price]");
+          const basePriceElement = card.querySelector("[data-base-price]");
+          const discountElement = card.querySelector("[data-discount-label]");
+          const detailsElement = card.querySelector("[data-details]");
+
+          if (
+            !Number.isFinite(lessonPrice) ||
+            !Number.isFinite(lessonDuration) ||
+            !(priceElement instanceof HTMLElement) ||
+            !(basePriceElement instanceof HTMLElement) ||
+            !(discountElement instanceof HTMLElement) ||
+            !(detailsElement instanceof HTMLElement)
+          ) {
+            return;
+          }
+
+          const fullPrice = lessonPrice * lessons;
+          const discountedPrice = Math.round(fullPrice * (1 - discount / 100));
+          const savings = fullPrice - discountedPrice;
+
+          priceElement.textContent = formatPricingValue(discountedPrice);
+          basePriceElement.textContent = formatPricingValue(fullPrice);
+          basePriceElement.classList.toggle("is-hidden", discount === 0);
+          discountElement.textContent =
+            discount > 0 ? `Скидка ${discount}% · экономия ${formatPricingValue(savings)}` : "Без скидки";
+          detailsElement.textContent = `${lessons} занятий по ${lessonDuration} минут`;
+        });
+      };
+
+      pricingControls.addEventListener("change", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement) || target.name !== "pricing-lessons") return;
+
+        updatePricingCards(Number(target.value), Number(target.dataset.discount ?? 0));
       });
     }
 
@@ -690,6 +795,69 @@ const jsonLd = [
       max-width: 520px;
     }
 
+    .pricing-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+      padding: 18px 20px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(13, 102, 255, 0.08), rgba(0, 196, 140, 0.08)),
+        rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(13, 102, 255, 0.12);
+    }
+
+    .pricing-controls-copy p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--soft);
+    }
+
+    .pricing-options {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pricing-option {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+    }
+
+    .pricing-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pricing-option span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 116px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(13, 102, 255, 0.16);
+      background: rgba(255, 255, 255, 0.92);
+      font-weight: 700;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .pricing-option input:checked + span {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent), #00a3ff);
+      border-color: transparent;
+      box-shadow: 0 18px 32px rgba(13, 102, 255, 0.24);
+    }
+
     .pricing-card .price {
       margin-top: 24px;
       font-size: 42px;
@@ -703,6 +871,25 @@ const jsonLd = [
       font-size: 14px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+    }
+
+    .price-base {
+      margin-top: 10px;
+      color: var(--soft);
+      font-size: 18px;
+      text-decoration: line-through;
+    }
+
+    .price-base.is-hidden {
+      visibility: hidden;
+      min-height: 22px;
+    }
+
+    .price-discount {
+      margin-top: 8px;
+      min-height: 24px;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .pricing-card .button {
@@ -1048,9 +1235,35 @@ const jsonLd = [
       .credential-viewport {
         grid-auto-columns: 100%;
       }
+
+      .pricing-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pricing-options {
+        width: 100%;
+      }
+
+      .pricing-option {
+        flex: 1 1 0;
+      }
+
+      .pricing-option span {
+        width: 100%;
+        min-width: 0;
+      }
     }
 
     @media (max-width: 720px) {
+      .pricing-controls {
+        padding: 16px;
+      }
+
+      .pricing-options {
+        flex-direction: column;
+      }
+
       .header-inner {
         align-items: flex-start;
         flex-direction: column;

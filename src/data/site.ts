@@ -174,40 +174,53 @@ export const courses = [
   },
 ];
 
+export const pricingOptions = [
+  {
+    lessons: 4,
+    discount: 0,
+    label: "4 занятия",
+  },
+  {
+    lessons: 8,
+    discount: 10,
+    label: "8 занятий",
+  },
+  {
+    lessons: 12,
+    discount: 15,
+    label: "12 занятий",
+  },
+];
+
 export const pricing = [
   {
     title: "Робототехника на EV3 8-9 лет",
-    price: "9 600 ₽",
-    note: "в месяц",
-    details: "8 занятий по 90 минут",
+    lessonPrice: 1200,
+    lessonDuration: 90,
     group: "Группы от 4 до 6 человек",
   },
   {
     title: "Робототехника на EV3 10-11 лет",
-    price: "9 600 ₽",
-    note: "в месяц",
-    details: "8 занятий по 90 минут",
+    lessonPrice: 1200,
+    lessonDuration: 90,
     group: "Группы от 4 до 6 человек",
   },
   {
     title: "Робототехника на Arduino 12-14 лет",
-    price: "12 800 ₽",
-    note: "в месяц",
-    details: "8 занятий по 120 минут",
+    lessonPrice: 1600,
+    lessonDuration: 120,
     group: "Группы от 4 до 6 человек",
   },
   {
     title: "Робототехника на Arduino 15-17 лет",
-    price: "12 800 ₽",
-    note: "в месяц",
-    details: "8 занятий по 120 минут",
+    lessonPrice: 1600,
+    lessonDuration: 120,
     group: "Группы от 4 до 6 человек",
   },
   {
     title: "Соревновательная группа",
-    price: "12 800 ₽",
-    note: "в месяц",
-    details: "8 занятий по 120 минут",
+    lessonPrice: 1600,
+    lessonDuration: 120,
     group: "Группа от 4 до 6 человек",
   },
 ];
