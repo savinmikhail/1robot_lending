@@ -1,7 +1,12 @@
 .PHONY: up down restart logs ps tag
 
 up:
+	@if [ ! -f .env ] && [ -f .env.example ]; then \
+		cp .env.example .env; \
+		echo "Created .env from .env.example"; \
+	fi
 	docker compose up -d
+	@echo "App is available at http://localhost:4321"
 
 down:
 	docker compose down

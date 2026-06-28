@@ -84,6 +84,8 @@ make logs
 make tag
 ```
 
+`make up` creates `.env` from `.env.example` automatically when `.env` is missing.
+
 Build production output:
 
 ```bash
